@@ -37,5 +37,23 @@ func _on_salida_body_entered(_cuerpo: Node2D) -> void:
 	terminado = true
 	$Estado.text = "Entrega completada. Pulsa R para repetir."
 
+# Regla nueva: si el dron toca al jugador, se acaba la partida.
+func _on_contacto_dron_body_entered(_cuerpo: Node2D) -> void:
+	if terminado:
+		return
+	terminado = true
+	$Estado.text = "Fin de partida: te ha tocado el dron. Pulsa R para reiniciar."
+	$Jugador/Dibujo.color = Color(0.95, 0.3, 0.3)
+	_parar_partida()
+
+# Para al jugador, al dron y todos los disparadores. R sigue funcionando.
+func _parar_partida() -> void:
+	$Jugador.set_physics_process(false)
+	$Dron.set_physics_process(false)
+	$Dron/Contacto.set_deferred("monitoring", false)
+	for nodo in get_children():
+		if nodo is Area2D:
+			nodo.set_deferred("monitoring", false)
+
 func _actualizar_marcador() -> void:
 	$Marcador.text = "Baterías %d/2     ·     Activaciones %d" % [baterias, activaciones]

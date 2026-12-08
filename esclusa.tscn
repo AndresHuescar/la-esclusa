@@ -46,6 +46,9 @@ size = Vector2(28, 24)
 [sub_resource type="RectangleShape2D" id="Jugador"]
 size = Vector2(28, 28)
 
+[sub_resource type="RectangleShape2D" id="ContactoDron"]
+size = Vector2(28, 24)
+
 [node name="Esclusa" type="Node2D" unique_id=1924400356]
 script = ExtResource("1")
 
@@ -207,6 +210,13 @@ shape = SubResource("Dron")
 color = Color(0.92, 0.53, 0.75, 1)
 polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
 
+[node name="Contacto" type="Area2D" parent="Dron" unique_id=1187260431]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Dron/Contacto" unique_id=1592038817]
+shape = SubResource("ContactoDron")
+
 [node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404]
 position = Vector2(105, 338)
 collision_layer = 2
@@ -257,3 +267,4 @@ text = "La puerta está cerrada."
 
 [connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
 [connection signal="body_entered" from="Salida" to="." method="_on_salida_body_entered"]
+[connection signal="body_entered" from="Dron/Contacto" to="." method="_on_contacto_dron_body_entered"]
