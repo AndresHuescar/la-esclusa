@@ -13,6 +13,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 func _on_sensor_body_entered(cuerpo: Node2D) -> void:
+	# Si la puerta ya se abrió, volver a pisar el sensor no cuenta otra vez.
+	if activaciones > 0:
+		return
 	activaciones += 1
 	$Puerta/Forma.set_deferred("disabled", true)
 	$Puerta.hide()
